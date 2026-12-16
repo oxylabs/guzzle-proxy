@@ -8,6 +8,26 @@
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
+- [What is a Guzzle proxy?](#what-is-a-guzzle-proxy)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is a Guzzle proxy?
+
+Guzzle is the HTTP client most PHP projects reach for, and a Guzzle proxy is simply a proxy server
+configured through its `proxy` request option. Set it on a single call and that one request is
+routed through the proxy; set it in the client constructor and every request the client makes
+follows the same route.
+
+Guzzle accepts either a single URI or an array keyed by scheme, which is what makes it
+straightforward to send HTTP and HTTPS traffic through different endpoints, or to exclude hosts
+with `no`. This PHP tutorial walks through installing Guzzle with Composer, then configuring
+[Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=guzzle-proxy&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=guzzle-proxy&groupid=877) with both username authentication
+and IP whitelisting.
+
 ## Introduction
 
 Guzzle is a PHP HTTP client meant to facilitate HTTP requests sending and integration with web services. Its simple interface allows for building query strings, streaming large uploads and downloads, and more. With Guzzle, you no longer need to bother with stream contexts, cURL options, or sockets. 
@@ -148,4 +168,60 @@ echo($r->getBody());
 
 ## Conclusion
 
-As you can see, setting up proxies in Guzzle is quite easy and worth all the benefits you get, such as no-hassle HTTP requests sending and more. To learn more about web scraping with PHP, check out this page.
+As you can see, setting up proxies in Guzzle is quite easy and worth all the benefits you get, such as no-hassle HTTP requests sending and more. To learn more about web scraping with PHP, check out [our PHP web scraping guide](https://oxylabs.io/blog/web-scraping-php?utm_source=github&utm_medium=referral&utm_content=guzzle-proxy&groupid=877).
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| A proxy on one request | The `proxy` request option passed to a Guzzle client call |
+| A proxy on every request | The same option set once in the `GuzzleHttp\Client` constructor |
+| Residential Proxies | The residential entry point with credentials and country selection |
+| Dedicated Datacenter Proxies | A dedicated IP from your proxy list, authenticated by username |
+| Shared Datacenter Proxies | The shared datacenter endpoint for higher-volume, lower-cost work |
+| IP whitelisting | The same setup without credentials, where the proxy authorises your IP |
+
+## Why choose Oxylabs?
+
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Protocols you already use:** HTTP, HTTPS and SOCKS5, authenticated with a username and password or by whitelisting your IP.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Ethically sourced:** the residential pool is built from informed, consenting participants, and Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### How do I set a proxy for every Guzzle request?
+
+Pass `proxy` inside the `GuzzleHttp\Client` constructor options rather than on the individual call. Every request made through that client inherits it, and a per-request `proxy` option still overrides it when you need an exception.
+
+### Can HTTP and HTTPS use different proxies?
+
+Yes. Give `proxy` an array keyed by `http` and `https`, and add a `no` key listing hosts that should be reached directly.
+
+### What is the difference between username authentication and IP whitelisting?
+
+With username authentication the credentials travel in the proxy URL, which works from any machine. With whitelisting you register your server's IP once and send no credentials — simpler on a fixed host, unusable from a changing one. Both are shown above.
+
+### Why do my requests fail with a 407?
+
+A 407 is the proxy rejecting your credentials. Check that the username and password are URL-encoded inside the proxy URI — a literal `@` or `:` in a password will otherwise be read as a delimiter.
+
+### Do I need cURL installed for this to work?
+
+Guzzle uses PHP's cURL extension when it is available and falls back to the PHP stream wrapper when it is not. Proxy support works either way, but cURL is the faster and better-tested path.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=guzzle-proxy&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=guzzle-proxy&groupid=877)
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=guzzle-proxy&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=guzzle-proxy&groupid=877)
+- [Web scraping with PHP](https://oxylabs.io/blog/web-scraping-php?utm_source=github&utm_medium=referral&utm_content=guzzle-proxy&groupid=877) — the wider PHP guide
+- [Proxy integration guides](https://github.com/oxylabs/proxy-integrations) — the same setup in other tools and languages
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=guzzle-proxy&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=guzzle-proxy&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
